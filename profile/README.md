@@ -26,11 +26,11 @@ Le risposte alle domande più frequenti sono disponibili all'indirizzo https://p
 
 ### Come contattarci
 
-https://polinetwork.org/learnmore/contacts/
+https://polinetwork.org/contatti
 
 ## Contribute
 
-Do you want to contribute to PoliNetwork? [Contact us](https://polinetwork.org/learnmore/contacts/)!
+Do you want to contribute to PoliNetwork? [Join us!](https://polinetwork.org/en/unisciti)!
 
 
 | Assign | Open issues                                                                             | Open PRs                                                                             |
