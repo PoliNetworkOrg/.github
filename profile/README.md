@@ -30,7 +30,7 @@ https://polinetwork.org/contatti
 
 ## Contribute
 
-Do you want to contribute to PoliNetwork? [Join us!](https://polinetwork.org/en/unisciti)!
+Do you want to contribute to PoliNetwork? [Join us!](https://polinetwork.org/en/unisciti)
 
 
 | Assign | Open issues                                                                             | Open PRs                                                                             |
