@@ -1,0 +1,344 @@
+{
+  "repositories": [
+    {
+      "name": ".github",
+      "description": "",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "3d",
+      "description": "",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "Logo",
+      "description": "",
+      "archived": false,
+      "topics": [
+        "logo",
+        "polinetwork"
+      ]
+    },
+    {
+      "name": "PoliFemo",
+      "description": "",
+      "archived": false,
+      "topics": [
+        "app"
+      ]
+    },
+    {
+      "name": "PoliFemoBackend",
+      "description": "",
+      "archived": true,
+      "topics": [
+        "backend"
+      ]
+    },
+    {
+      "name": "PoliFemoDashboard",
+      "description": "Dashboard used to add objects and manage permissions in the PoliFemo app https://dashboard.polinetwork.org",
+      "archived": true,
+      "topics": [
+        "dashboard"
+      ]
+    },
+    {
+      "name": "PoliNetworkOrg.github.io",
+      "description": "https://PoliNetworkOrg.github.io",
+      "archived": true,
+      "topics": []
+    },
+    {
+      "name": "PoliOS",
+      "description": "A linux-based operating system built by Polimi students",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "PrivacyPolicies",
+      "description": "",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "Rankings",
+      "description": "",
+      "archived": false,
+      "topics": [
+        "rankings"
+      ]
+    },
+    {
+      "name": "Statuto",
+      "description": "",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "Store",
+      "description": "",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "TheTOLProject",
+      "description": "A student-run TOL test simulator",
+      "archived": false,
+      "topics": [
+        "admission-test",
+        "hacktoberfest",
+        "polimi",
+        "polinetwork",
+        "react",
+        "reactjs",
+        "test",
+        "website"
+      ]
+    },
+    {
+      "name": "TheTOLProjectData",
+      "description": "Database for TheTOLProject's web app.",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "admin",
+      "description": "Admin dashboard",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "aule",
+      "description": "",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "auth",
+      "description": "PoliNetwork IdP",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "auth-kit",
+      "description": "SDK for integrating new projects with PoliNetwork's identity provider (auth.polinetwork.org)",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "backend",
+      "description": "THE backend",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "bot-maintenance",
+      "description": "Easy maintenance telegram bot",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "cobalt",
+      "description": "project cobalt - WIP",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "design",
+      "description": "https://design.polinetwork.org/",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "docs",
+      "description": "",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "esign",
+      "description": "Sign PDFs with the Italian CIE from the PoliNetwork dashboard (Windows, macOS, Linux)",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "glass",
+      "description": "apple could never",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "guides",
+      "description": "Markdown source for PoliNetwork's Guides",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "live-audience",
+      "description": "A tool for live audience engagement for PoliNetwork's presentations",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "materials-sync",
+      "description": "docker container to keep all the polimaterials repos synced locally",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "old-documents",
+      "description": "",
+      "archived": true,
+      "topics": []
+    },
+    {
+      "name": "polinet.cc",
+      "description": "URL shortener for PoliNetwork",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "polinetwork-cd",
+      "description": "",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "polinetwork.github.io",
+      "description": "https://polinetwork.org",
+      "archived": false,
+      "topics": [
+        "groups",
+        "polinetwork",
+        "students",
+        "university",
+        "web"
+      ]
+    },
+    {
+      "name": "polinetworkWebsiteData",
+      "description": "Data for the website https://polinetwork.github.io",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "preview",
+      "description": "A repo that hosts PR and branch previews of multiple projects in the org",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "rankings-backend-go",
+      "description": "This (should) be the new backend for the Rankings website.",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "rankings-data",
+      "description": "Data store of Rankings project",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "skills",
+      "description": "Skill per agenti AI",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "telegram",
+      "description": "Telegram Bot",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "terraform",
+      "description": "",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "vault",
+      "description": "PoliNetwork's web client for Vaultwarden: a restyled vault UI, with more to come",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "web",
+      "description": "Websites of PoliNetwork",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "webeep-sync",
+      "description": "WeBeep Sync: PoliNetwork's desktop and mobile apps for WeBeep course files",
+      "archived": false,
+      "topics": []
+    }
+  ],
+  "issues": [
+    {
+      "repository": "admin",
+      "number": 58,
+      "title": "[Azure] Groups don't display their members correctly",
+      "label": "good first issue"
+    },
+    {
+      "repository": "auth",
+      "number": 42,
+      "title": "Seed local OIDC clients for admin and backend in dev:setup",
+      "label": "good first issue"
+    },
+    {
+      "repository": "glass",
+      "number": 7,
+      "title": "Types don't resolve under moduleResolution nodenext (silently any with skipLibCheck)",
+      "label": "good first issue"
+    },
+    {
+      "repository": "telegram",
+      "number": 169,
+      "title": "Username → id cache in Redis never expires and resolves reassigned usernames to the previous owner",
+      "label": "good first issue"
+    },
+    {
+      "repository": "telegram",
+      "number": 138,
+      "title": "Delete racist messages from PoliNetwork Bot 1",
+      "label": "good first issue"
+    },
+    {
+      "repository": "telegram",
+      "number": 116,
+      "title": "Extend AutoModeration message actions to match /report functionality",
+      "label": "good first issue"
+    },
+    {
+      "repository": "webeep-sync",
+      "number": 17,
+      "title": "Prototype: macOS File Provider inside a Tauri app",
+      "label": "help wanted"
+    },
+    {
+      "repository": "webeep-sync",
+      "number": 16,
+      "title": "Prototype: Windows Cloud Files",
+      "label": "help wanted"
+    },
+    {
+      "repository": "webeep-sync",
+      "number": 11,
+      "title": "Prototype: iOS File Provider on the Rust core (go/no-go)",
+      "label": "help wanted"
+    },
+    {
+      "repository": "webeep-sync",
+      "number": 8,
+      "title": "Check the unverified WeBeep API facts with a real account",
+      "label": "good first issue"
+    }
+  ]
+}
