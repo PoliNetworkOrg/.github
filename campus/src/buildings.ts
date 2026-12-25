@@ -1,4 +1,4 @@
-import type { AreaId } from "../config.ts"
+import type { BuildingId } from "../config.ts"
 import { View, type Point } from "./iso.ts"
 import { circle, logo, n, random, stroke, v, type Color } from "./svg.ts"
 
@@ -7,7 +7,7 @@ const range = (count: number) => Array.from({ length: count }, (_, index) => ind
 /** Some rooms have the light on, always the same ones. */
 const light = (next: () => number): Color => (next() < 0.62 ? "lit" : "unlit")
 
-/** Study: three round lecture halls that share a roof, after Gio Ponti's Trifoglio in Leonardo. */
+/** Aule: three round lecture halls that share a roof, after Gio Ponti's Trifoglio in Leonardo. */
 function studyHall(view: View): string {
   const next = random(7)
   const lobe = (x: number, y: number) => {
@@ -22,7 +22,7 @@ function studyHall(view: View): string {
     + view.box(1.35, 1.35, 0, 0.7, 0.7, 1.1, "blue") + view.left(1.5, 2.05, 0, 0.4, 0.8, "lit")
 }
 
-/** Community: a canopy over the tables where everybody ends up. */
+/** The Telegram bot: a canopy over the tables where everybody ends up. */
 function commons(view: View): string {
   let svg = view.disc(0, 0, 0, 3.1, "path") + view.disc(0, 0, 0, 2.6, "stone", `opacity=".6"`)
   const post = (x: number, y: number) => view.box(x, y, 0, 0.16, 0.16, 1.9, "steel")
@@ -41,7 +41,7 @@ function commons(view: View): string {
   return svg
 }
 
-/** Web: the public face of the campus, after the main building in Piazza Leonardo da Vinci. */
+/** The website: the public face of the campus, after the main building in Piazza Leonardo da Vinci. */
 function mainHall(view: View): string {
   const next = random(23)
   let svg = view.floor(-5, 1.4, 10, 1.7, "path") + view.box(-4.6, -1.4, 0, 9.2, 2.8, 2.5, "cream")
@@ -103,7 +103,7 @@ function gasometer(view: View): string {
   return svg + view.disc(0, 0, 3.7, 1.35, "blueleft") + frame(true)
 }
 
-/** Design: the sawtooth sheds of Bovisa, and the largest pencil on campus. */
+/** The dashboard: the sawtooth sheds of Bovisa, and the largest pencil on campus. */
 function workshop(view: View): string {
   const W = 4.4
   const TOOTH = 1.5
@@ -123,7 +123,7 @@ function workshop(view: View): string {
     + view.cylinder(...pencil, 0.6, 0.42, 2.7, "yellow") + view.cone(...pencil, 3.3, 0.42, 1, "cream") + view.cone(...pencil, 4.02, 0.12, 0.28, "blue")
 }
 
-/** Documentation: a library made of its books. */
+/** The backend: a library made of its books, where everything is kept. */
 function library(view: View): string {
   const next = random(5)
   const book = (x: number, y: number, z: number, w: number, d: number, cover: "blue" | "brick" | "yellow" | "white") => {
@@ -167,13 +167,13 @@ export function lamp(view: View, x: number, y: number): string {
 }
 
 /** `pin` is where its label points on the map, when that is not the very top. */
-export const BUILDINGS: Record<AreaId, { draw: (view: View) => string; height: number; pin?: number }> = {
-  study: { draw: studyHall, height: 2.9 },
-  community: { draw: commons, height: 4.4 },
+export const BUILDINGS: Record<BuildingId, { draw: (view: View) => string; height: number; pin?: number }> = {
+  aule: { draw: studyHall, height: 2.9 },
+  telegram: { draw: commons, height: 4.4 },
   web: { draw: mainHall, height: 6 },
   infrastructure: { draw: gasometer, height: 5.4 },
-  design: { draw: workshop, height: 5, pin: 3 },
-  docs: { draw: library, height: 4 },
+  admin: { draw: workshop, height: 5, pin: 3 },
+  backend: { draw: library, height: 4 },
 }
 
 /** Everything that moves. `document` stops it for readers who ask for less motion. */

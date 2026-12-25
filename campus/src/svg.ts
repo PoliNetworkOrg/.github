@@ -7,8 +7,16 @@ const root = join(import.meta.dirname, "..")
 const faces: Record<"medium" | "bold", Face> = JSON.parse(readFileSync(join(root, "fonts", "glyphs.json"), "utf8"))
 const logoSource = readFileSync(join(root, "logo.svg"), "utf8")
 
+/** Colours that stay the same. */
+const ALWAYS = {
+  // Underground, and on the noticeboard, there is no day and no night.
+  deep: "#0a1a38", deeper: "#071329", rock: "#12284f", vein: "#2b4c84", deepink: "#f2f7ff", deepmuted: "#a9c1e6", packet: "#ffd983",
+  wood: "#a8744a", wooddark: "#7d5233", cork: "#d9ae7c", corkdark: "#c4966a", note: "#fffdf5", notealt: "#fff0b3", noteblue: "#dcebff", noteink: "#16264a", notemuted: "#5a6580", pin: "#d9432f",
+}
+
 /** Day on a light page, night on a dark one. PoliNetwork's blue leads, brick and yellow are the accents. */
 const DAY = {
+  ...ALWAYS,
   ink: "#0f1f3d", muted: "#4a5a76", brand: "#1055ad", onbrand: "#ffffff", card: "#f4f8fe", line: "#cddcf0",
   tag: "#8a4b00", tagbg: "#ffecc7", skytop: "#c9e0fd", skylow: "#f2f8ff", cloud: "#ffffff", star: "#f2f8ff00",
   grass: "#c3e6cd", grassleft: "#8fc3a2", grassright: "#78ae8d", path: "#fbf4e6", stone: "#e9dfca", shade: "#0f1f3d",
@@ -22,6 +30,7 @@ const DAY = {
   paper: "#ffffff", lit: "#8fbef5", unlit: "#b9d6fa", glow: "#2fbf83",
 }
 const NIGHT: typeof DAY = {
+  ...ALWAYS,
   ink: "#f2f7ff", muted: "#afc1de", brand: "#7db4ff", onbrand: "#0a1730", card: "#101f3c", line: "#28446f",
   tag: "#ffd98a", tagbg: "#4a3a17", skytop: "#081226", skylow: "#173a70", cloud: "#2a4a7d", star: "#dbe9ff",
   grass: "#1d5257", grassleft: "#143c45", grassright: "#0f2f39", path: "#48658c", stone: "#3a5375", shade: "#020814",
@@ -70,8 +79,6 @@ export function measure(text: string, { size, bold }: TextStyle): number {
     sum + (letters[char]?.[0] ?? 0) + (kerning[char + (all[index + 1] ?? "")] ?? 0), 0) * size / 1000
 }
 
-export const canWrite = (text: string) => [...text].every((char) => char in faces.medium.letters)
-
 /** Text drawn as shapes: it looks the same everywhere, and no picture has to carry a font. */
 export function text(x: number, y: number, content: string, style: TextStyle): string {
   const { size, bold, color = "ink", anchor = "start" } = style
@@ -88,6 +95,10 @@ export function text(x: number, y: number, content: string, style: TextStyle): s
   return `<path transform="translate(${n(left)} ${n(y)}) scale(${size / 1000})" fill="${v(color)}" d="${d}"/>`
 }
 
+/** Text from GitHub, without what the font cannot draw. */
+export const writable = (words: string) =>
+  [...words.replace(/→/g, "to").replace(/`/g, "")].filter((char) => char in faces.medium.letters).join("").replace(/\s+/g, " ").trim()
+
 export function wrap(content: string, width: number, style: TextStyle): string[] {
   const lines: string[] = []
   for (const word of content.split(" ")) {
@@ -96,6 +107,16 @@ export function wrap(content: string, width: number, style: TextStyle): string[]
     else lines.push(word)
   }
   return lines
+}
+
+/** As many lines as there is room for, and dots if some are left. */
+export function clip(content: string, width: number, lines: number, style: TextStyle): string[] {
+  const all = wrap(content, width, style)
+  if (all.length <= lines && all.every((line) => measure(line, style) <= width)) return all
+  const kept = all.slice(0, lines)
+  let last = kept.at(-1)!
+  while (last.length > 1 && measure(`${last}…`, style) > width) last = last.slice(0, -1)
+  return [...kept.slice(0, -1), all.length > lines || last !== kept.at(-1) ? `${last.trimEnd()}…` : last]
 }
 
 /** `y` is the baseline of the first line. */

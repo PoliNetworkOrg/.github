@@ -2,11 +2,11 @@ name: Campus
 
 on:
   schedule:
-    - cron: "23 5 * * *" # Once a day, away from the top of the hour, when GitHub's queues are full.
+    - cron: "23 * * * *" # Every hour, away from the top of it, when GitHub's queues are full.
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["campus/**", "profile/**", ".github/workflows/campus.yml"]
+    paths: ["campus/**", ".github/workflows/campus.yml"]
   pull_request:
     paths: ["campus/**", "profile/**", ".github/workflows/campus.yml"]
 
@@ -30,46 +30,22 @@ jobs:
         with:
           node-version: 24
       - run: node --test campus/test/*.test.ts
+      - run: node campus/main.ts --live "$RUNNER_TEMP/live"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
-  refresh:
+  live:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write # Pushes the refresh branch.
-      pull-requests: write # Opens its pull request.
-    env:
-      GITHUB_TOKEN: ${{ github.token }}
-      BRANCH: bot/campus-refresh
+      contents: write # Pushes the live branch, and nothing else.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
-      - run: node campus/main.ts
-      - run: node --test campus/test/*.test.ts
-      - name: Publish what changed
+      - run: node campus/main.ts --live "$RUNNER_TEMP/live"
         env:
-          # Set this repository variable to `true` only after letting GitHub Actions bypass the ruleset of main.
-          DIRECT: ${{ vars.CAMPUS_DIRECT_PUSH }}
-        run: |
-          git add profile campus/inventory.json
-          open=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
-          if git diff --cached --quiet; then
-            if [ -n "$open" ]; then gh pr close "$open" --delete-branch --comment "The page is up to date again."; fi
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --quiet --message "chore(profile): refresh the campus"
-          if [ "$DIRECT" = "true" ]; then
-            git push --quiet origin HEAD:main
-            exit 0
-          fi
-          # main only accepts reviewed pull requests, so there is a single one, always up to date.
-          git fetch --quiet --depth 1 origin "$BRANCH" 2>/dev/null && [ -n "$open" ] && git diff --quiet FETCH_HEAD HEAD && exit 0
-          git push --quiet --force origin "HEAD:refs/heads/$BRANCH"
-          if [ -z "$open" ]; then
-            gh pr create --head "$BRANCH" --base main --title "chore(profile): refresh the campus" \
-              --body "Repositories or open issues have changed, and the profile page follows. Written by the [Campus workflow](https://github.com/$GITHUB_REPOSITORY/blob/main/.github/workflows/campus.yml), which keeps this pull request up to date until it is merged."
-          fi
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: campus/publish.sh "$RUNNER_TEMP/live"

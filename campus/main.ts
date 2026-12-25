@@ -1,24 +1,30 @@
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
+import { mkdirSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { collect, type Inventory } from "./src/github.ts"
-import { build, fill } from "./src/readme.ts"
+import { board, screen } from "./src/board.ts"
+import { news } from "./src/github.ts"
+import { stills } from "./src/stills.ts"
+import { document, type Picture } from "./src/svg.ts"
 
-const profile = join(import.meta.dirname, "..", "profile")
-const out = join(profile, "campus")
-const saved = join(import.meta.dirname, "inventory.json")
-
-const offline = process.argv.includes("--offline")
-const inventory: Inventory = offline ? JSON.parse(readFileSync(saved, "utf8")) : await collect()
-const { blocks, files, warnings } = build(inventory)
-const readme = join(profile, "README.md")
-// Everything is ready before anything is written: if a step fails, the page stays as it was.
-const page = fill(readFileSync(readme, "utf8"), blocks)
-
-mkdirSync(out, { recursive: true })
-for (const name of readdirSync(out)) if (name.endsWith(".svg") && !files.has(name)) rmSync(join(out, name))
-for (const [name, svg] of files) writeFileSync(join(out, name), svg)
-writeFileSync(readme, page)
-if (!offline) writeFileSync(saved, `${JSON.stringify(inventory, null, 2)}\n`)
-
-for (const warning of warnings) console.log(process.env.GITHUB_ACTIONS ? `::warning::${warning}` : `Note: ${warning}`)
-console.log(`${inventory.repositories.length} repositories, ${inventory.issues.length} issues, ${files.size} pictures`)
+/**
+ * node campus/main.ts               draws what stands still, into profile/campus
+ * node campus/main.ts --live <dir>  asks GitHub and draws the noticeboard and the screen, into <dir>
+ */
+const live = process.argv.indexOf("--live")
+if (live < 0) {
+  const out = join(import.meta.dirname, "..", "profile", "campus")
+  rmSync(out, { recursive: true, force: true })
+  mkdirSync(out, { recursive: true })
+  for (const [name, svg] of stills()) writeFileSync(join(out, name), svg)
+} else {
+  const out = process.argv[live + 1]
+  const { issues, merges } = await news()
+  mkdirSync(out, { recursive: true })
+  // Neither has a night version: a corkboard and a screen look the same with the light off.
+  const draw = (name: string, picture: (phone: boolean) => Picture) => {
+    writeFileSync(join(out, `${name}.svg`), document(picture(false), "light"))
+    writeFileSync(join(out, `${name}-phone.svg`), document(picture(true), "light"))
+  }
+  draw("board", (phone) => board(issues, phone))
+  draw("screen", (phone) => screen(merges, phone))
+  console.log(`${issues.length} notes, ${merges.length} rows`)
+}

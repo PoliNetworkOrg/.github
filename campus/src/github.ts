@@ -1,90 +1,85 @@
 import { execFileSync } from "node:child_process"
-import { ISSUES, ORG } from "../config.ts"
+import { BOARD, ORG, SCREEN } from "../config.ts"
 
-export type Repository = { name: string; description: string; archived: boolean; topics: string[] }
 export type Issue = { repository: string; number: number; title: string; label: string }
-/** Everything the page needs to know. It is public, and committed to draw without network. */
-export type Inventory = { repositories: Repository[]; issues: Issue[] }
+export type Merge = { repository: string; title: string; kind: "New" | "Fixed"; date: string }
+export type News = { issues: Issue[]; merges: Merge[] }
 
 function token(): string {
   if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN
   try {
     return execFileSync("gh", ["auth", "token"], { encoding: "utf8" }).trim()
   } catch {
-    throw new Error("Set GITHUB_TOKEN or run `gh auth login`. To draw from the last inventory, use --offline.")
+    throw new Error("Set GITHUB_TOKEN or run `gh auth login`")
   }
 }
 
-async function call(url: string, body?: unknown): Promise<Response> {
-  const response = await fetch(url, {
-    method: body ? "POST" : "GET",
-    headers: { accept: "application/vnd.github+json", authorization: `Bearer ${token()}`, "user-agent": "open-source-campus" },
-    body: body ? JSON.stringify(body) : undefined,
+type Node = { number: number; title: string; mergedAt: string; repository: { name: string; isPrivate: boolean }; labels: { nodes: { name: string }[] }; closedByPullRequestsReferences: { totalCount: number } }
+
+/** `is:public` matters: whoever runs this may be able to see more than the public can. */
+async function search(query: string, fields: string): Promise<Node[]> {
+  const response = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: { authorization: `Bearer ${token()}`, "user-agent": "open-source-campus" },
+    body: JSON.stringify({
+      query: `query($search:String!){search(type:ISSUE,first:60,query:$search){nodes{${fields}}}}`,
+      variables: { search: `org:${ORG} is:public archived:false ${query}` },
+    }),
     signal: AbortSignal.timeout(20_000),
   })
-  if (!response.ok) throw new Error(`GitHub answered ${response.status} to ${url}`)
-  return response
+  const result = response.ok ? await response.json() as { data?: { search: { nodes: Node[] } } } : {}
+  if (!result.data) throw new Error(`GitHub search failed (${response.status})`)
+  return result.data.search.nodes.filter(({ repository }) => !repository.isPrivate)
 }
 
-type ApiRepository = { name: string; description: string | null; archived: boolean; private: boolean; visibility: string; topics?: string[] }
+const quoted = (labels: string[]) => labels.map((label) => `"${label}"`).join(",")
 
-async function repositories(): Promise<Repository[]> {
-  const found: ApiRepository[] = []
-  let next: string | undefined = `https://api.github.com/orgs/${ORG}/repos?type=public&sort=full_name&per_page=100`
-  while (next) {
-    const response = await call(next)
-    found.push(...await response.json() as ApiRepository[])
-    next = response.headers.get("link")?.match(/<([^>]+)>; rel="next"/)?.[1]
-  }
-  if (found.length === 0) throw new Error("GitHub returned no repositories")
-  return found
-    // Whoever runs this may be able to see more than the public can.
-    .filter((repository) => !repository.private && repository.visibility === "public")
-    .map(({ name, description, archived, topics }) => ({ name, description: description?.trim() ?? "", archived, topics: topics ?? [] }))
-}
+/** What the board links to. Keep it the same as in the page: a test compares them. */
+export const BOARD_SEARCH = `org:${ORG} is:issue is:open archived:false no:assignee label:${quoted(BOARD.labels)} -label:${quoted(BOARD.without)}`
 
-type SearchResult = {
-  errors?: { message: string }[]
-  data?: { search: { nodes: { number: number; title: string; repository: { name: string }; labels: { nodes: { name: string }[] }; closedByPullRequestsReferences: { totalCount: number } }[] } }
-}
-
-async function issues(): Promise<Issue[]> {
-  const quoted = (labels: string[]) => labels.map((label) => `"${label}"`).join(",")
-  const search = `org:${ORG} is:public is:issue is:open archived:false no:assignee sort:updated-desc label:${quoted(ISSUES.labels)} -label:${quoted(ISSUES.without)}`
-  const query = `query($search:String!){search(type:ISSUE,first:100,query:$search){nodes{...on Issue{number title repository{name}
-    labels(first:20){nodes{name}} closedByPullRequestsReferences(first:1,includeClosedPrs:false){totalCount}}}}}`
-  const result = await (await call("https://api.github.com/graphql", { query, variables: { search } })).json() as SearchResult
-  if (!result.data) throw new Error(`GitHub search failed: ${result.errors?.map(({ message }) => message).join("; ")}`)
-  return result.data.search.nodes
-    // Somebody is already on it, even without an assignee.
-    .filter((issue) => issue.closedByPullRequestsReferences.totalCount === 0)
-    .map(({ number, title, repository, labels }) => ({
-      repository: repository.name, number, title: title.trim(),
-      label: ISSUES.labels.find((label) => labels.nodes.some(({ name }) => name === label))!,
-    }))
-}
-
-/** Sorted by name, so that the file changes only when something did. */
-export async function collect(): Promise<Inventory> {
-  const [allRepositories, allIssues] = await Promise.all([repositories(), issues()])
-  const names = new Set(allRepositories.map(({ name }) => name))
-  return {
-    repositories: allRepositories.sort((a, b) => (a.name < b.name ? -1 : 1)),
-    issues: allIssues.filter(({ repository }) => names.has(repository))
-      .sort((a, b) => (a.repository === b.repository ? b.number - a.number : a.repository < b.repository ? -1 : 1)),
-  }
-}
-
-/** The first ones for a newcomer: few for each repository, beginning with the easy ones. */
-export function pick(all: Issue[]): Issue[] {
+/** At most `limit` for each repository, so that a busy one leaves room for the others. */
+function spread<T extends { repository: string }>(items: T[], limit: number): T[] {
   const taken = new Map<string, number>()
-  return [...all]
-    .sort((a, b) => ISSUES.labels.indexOf(a.label) - ISSUES.labels.indexOf(b.label))
-    .filter(({ repository, number }) => {
-      const count = taken.get(repository) ?? 0
-      if (ISSUES.skip.includes(`${repository}#${number}`) || count >= ISSUES.perRepository) return false
-      taken.set(repository, count + 1)
-      return true
+  return items.filter(({ repository }) => {
+    const count = (taken.get(repository) ?? 0) + 1
+    taken.set(repository, count)
+    return count <= limit
+  })
+}
+
+export function pickIssues(nodes: Node[]): Issue[] {
+  const rank = (issue: Issue) => BOARD.labels.indexOf(issue.label)
+  const issues = nodes
+    // Somebody is already on it, even without an assignee.
+    .filter((issue) => issue.closedByPullRequestsReferences.totalCount === 0 && !BOARD.skip.includes(`${issue.repository.name}#${issue.number}`))
+    .map(({ number, title, repository, labels }) => ({
+      repository: repository.name, number,
+      title: title.replace(/^(\[[^\]]*\]\s*)+/, "").trim(),
+      label: BOARD.labels.find((label) => labels.nodes.some(({ name }) => name === label)) ?? BOARD.labels[0],
+    }))
+    .sort((a, b) => rank(a) - rank(b))
+  // First one for each repository, then the seconds.
+  const chosen = spread(issues, BOARD.perRepository)
+  const firsts = spread(chosen, 1)
+  return [...firsts, ...chosen.filter((issue) => !firsts.includes(issue))].slice(0, BOARD.notes)
+}
+
+/** Only what somebody using our services could notice: not chores, tests or documentation. */
+export function pickMerges(nodes: Node[]): Merge[] {
+  const merges = nodes
+    .sort((a, b) => (a.mergedAt < b.mergedAt ? 1 : -1))
+    .flatMap(({ title, mergedAt, repository }): Merge[] => {
+      const [, kind, words] = title.match(/^(feat|fix)(?:\([^)]*\))?!?:\s*(.+)$/) ?? []
+      return kind ? [{ repository: repository.name, date: mergedAt.slice(0, 10), kind: kind === "feat" ? "New" : "Fixed", title: words[0].toUpperCase() + words.slice(1) }] : []
     })
-    .slice(0, ISSUES.total)
+  return spread(merges, SCREEN.perRepository).slice(0, SCREEN.rows)
+}
+
+export async function news(): Promise<News> {
+  const common = "number title repository{name isPrivate}"
+  const [issues, merges] = await Promise.all([
+    search(`is:issue is:open no:assignee sort:updated-desc label:${quoted(BOARD.labels)} -label:${quoted(BOARD.without)}`, `...on Issue{${common} labels(first:20){nodes{name}} closedByPullRequestsReferences(first:1,includeClosedPrs:false){totalCount}}`),
+    search("is:pr is:merged sort:updated-desc -author:app/dependabot -author:app/github-actions", `...on PullRequest{${common} mergedAt}`),
+  ])
+  return { issues: pickIssues(issues), merges: pickMerges(merges) }
 }
