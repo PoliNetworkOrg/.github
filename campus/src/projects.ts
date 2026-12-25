@@ -68,7 +68,7 @@ function auth(): string {
 /** The home page, as it is: a question and a search box. */
 function website(): string {
   let svg = windowFrame(28, 20, 362, 190) + dots(44, 34) + rect(140, 27, 138, 14, "skylow", 7) + text(209, 37.6, "polinetwork.org", { size: 9.5, bold: true, color: "muted", anchor: "middle" })
-  svg += `<g opacity=".35">${circle(130, 130, 46, "blue")}${circle(290, 100, 50, "lit")}</g>`
+  svg += `<g opacity=".35">${circle(130, 130, 46, "blue")}${circle(290, 100, 50, "blueleft")}</g>`
   svg += logo(195, 56, 28) + text(209, 108, "Find groups, resources", { size: 19, bold: true, anchor: "middle" }) + text(209, 130, "and support", { size: 19, bold: true, anchor: "middle" })
   return svg + rect(119, 143, 180, 26, "card", 13, `stroke="var(--brand)" stroke-width="1.5"`) + icon("search", 129, 149, 14, "brand", 2.4) + text(150, 160.4, "Architecture", { size: 11.5, color: "muted" }) + rect(218, 149.5, 1.6, 13, "brand", 0, `class="type"`)
 }

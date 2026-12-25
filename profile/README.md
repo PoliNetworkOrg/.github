@@ -28,7 +28,7 @@ Also on campus: [Glass](https://github.com/PoliNetworkOrg/glass), liquid glass f
 <a href="https://github.com/PoliNetworkOrg/polinetwork-cd"><picture><source media="(max-width: 640px)" srcset="./campus/underground-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./campus/underground-dark.svg"><img src="./campus/underground-light.svg" width="100%" align="top" alt="Under the campus, one server runs the website, the dashboard, the bot, Auth, the backend and the short links. You merge a pull request, GitHub builds it, and Flux puts it live. Nothing on the server is open to the internet, no secret is in Git, and an encrypted backup leaves every 6 hours."></picture></a>
 </p>
 
-Real servers, real users, and you can read every line: [the cluster](https://github.com/PoliNetworkOrg/polinetwork-cd), [the cloud](https://github.com/PoliNetworkOrg/terraform), and [how it all works](https://docs.polinetwork.org/docs/infrastructure/Introduction).
+A real server with real users, and you can read every line: [the cluster](https://github.com/PoliNetworkOrg/polinetwork-cd), [the cloud](https://github.com/PoliNetworkOrg/terraform), and [how it all works](https://docs.polinetwork.org/docs/infrastructure/Introduction).
 
 ## Start here
 
