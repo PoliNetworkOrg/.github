@@ -85,7 +85,7 @@ A pull request is a proposal: "I changed this, do you want it?". It can be one l
 2. **Find an issue.** Take a small one from [the list below](#find-something-to-work-on), or fix something that annoyed you. Leave a comment to say you are working on it.
 3. **Read the instructions.** Each repository has a README, and some have a CONTRIBUTING file. If your change touches more than one project, [this guide](https://docs.polinetwork.org/docs/projects/contributing) tells you where to begin.
 4. **Change one thing.** Fork the repository, create a branch, and keep the change small. Small pull requests are easier to review.
-5. **Run the checks.** The README lists them. If one fails and you don't know why, open the pull request as a draft and say so.
+5. **Run the checks.** The README usually lists them. If one fails and you don't know why, open the pull request as a draft and say so.
 6. **Open the pull request.** Explain what you changed and how you tried it. Add a screenshot if it changes something you can see.
 
 <details>
@@ -113,7 +113,7 @@ gh pr create --web                         # write the description, and open it
 
 </details>
 
-**You don't need to write code.** These are real contributions too:
+**It does not have to be a new feature.** These contributions matter just as much, and some need no code at all:
 
 - **Fix a bug, or report one.** Say what you expected and what happened instead. That is often half of the fix.
 - **Improve a translation.** The website speaks Italian and English, and its text lives in [simple JSON files](https://github.com/PoliNetworkOrg/web/tree/main/src/i18n/messages).
