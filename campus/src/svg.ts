@@ -11,7 +11,7 @@ const logoSource = readFileSync(join(root, "logo.svg"), "utf8")
 const ALWAYS = {
   // Underground, and on the noticeboard, there is no day and no night.
   deep: "#0a1a38", deeper: "#071329", rock: "#12284f", vein: "#2b4c84", deepink: "#f2f7ff", deepmuted: "#a9c1e6", packet: "#ffd983",
-  wood: "#a8744a", wooddark: "#7d5233", cork: "#d9ae7c", corkdark: "#c4966a", note: "#fffdf5", notealt: "#fff0b3", noteblue: "#dcebff", noteink: "#16264a", notemuted: "#5a6580", pin: "#d9432f",
+  wood: "#a8744a", wooddark: "#7d5233", cork: "#d9ae7c", corkdark: "#c4966a", note: "#fffdf5", notealt: "#fff0b3", noteblue: "#dcebff", noteink: "#16264a", notemuted: "#5a6580", pin: "#d9432f", noteurgent: "#a8431f",
 }
 
 /** Day on a light page, night on a dark one. PoliNetwork's blue leads, brick and yellow are the accents. */
@@ -27,7 +27,7 @@ const DAY = {
   yellow: "#ffdf87", yellowleft: "#ffc94d", yellowright: "#eeaf26",
   steel: "#7f93b3", steelleft: "#5b6f91", steelright: "#465875",
   leaf: "#6cc78d", leafdark: "#46a56d", trunk: "#8b6b52", skin: "#f0b78f", hair: "#3b2b2a",
-  paper: "#ffffff", lit: "#8fbef5", unlit: "#b9d6fa", glow: "#2fbf83",
+  paper: "#ffffff", lit: "#8fbef5", unlit: "#b9d6fa", glow: "#2fbf83", bad: "#b3472b", good: "#14724a",
 }
 const NIGHT: typeof DAY = {
   ...ALWAYS,
@@ -41,7 +41,7 @@ const NIGHT: typeof DAY = {
   yellow: "#ffdf87", yellowleft: "#e8b23f", yellowright: "#bb8826",
   steel: "#a9c2e8", steelleft: "#7b98c6", steelright: "#5b76a3",
   leaf: "#368b72", leafdark: "#24685a", trunk: "#5a4a48", skin: "#d59b78", hair: "#1c1518",
-  paper: "#eaf2ff", lit: "#ffd983", unlit: "#23406f", glow: "#5ff0b0",
+  paper: "#eaf2ff", lit: "#ffd983", unlit: "#23406f", glow: "#5ff0b0", bad: "#f3a48c", good: "#5ff0b0",
 }
 export type Color = keyof typeof DAY
 export type Theme = "light" | "dark" | "auto"
@@ -109,14 +109,14 @@ export function wrap(content: string, width: number, style: TextStyle): string[]
   return lines
 }
 
-/** As many lines as there is room for, and dots if some are left. */
+/** As many lines as there is room for, and dots where something is missing. */
 export function clip(content: string, width: number, lines: number, style: TextStyle): string[] {
   const all = wrap(content, width, style)
-  if (all.length <= lines && all.every((line) => measure(line, style) <= width)) return all
-  const kept = all.slice(0, lines)
-  let last = kept.at(-1)!
-  while (last.length > 1 && measure(`${last}…`, style) > width) last = last.slice(0, -1)
-  return [...kept.slice(0, -1), all.length > lines || last !== kept.at(-1) ? `${last.trimEnd()}…` : last]
+  return all.slice(0, lines).map((line, index) => {
+    if (measure(line, style) <= width && (index < lines - 1 || all.length <= lines)) return line
+    while (line.length > 1 && measure(`${line}…`, style) > width) line = line.slice(0, -1)
+    return `${line.trimEnd()}…`
+  })
 }
 
 /** `y` is the baseline of the first line. */

@@ -9,7 +9,7 @@ const SERVICES: [name: string, x: number, y: number, height: number, material: M
   ["Telegram bot", 0.4, 4.7, 1.5, "blue"], ["Backend", 3.9, 4.7, 2.1, "white"], ["Short links", 7.4, 4.7, 1.5, "blue"],
 ]
 const FACTS: [IconId, string, string][] = [
-  ["shield", "No door on the internet", "Visitors come in through an outgoing tunnel."],
+  ["shield", "No web port left open", "Visitors come in through an outgoing tunnel."],
   ["key", "No secrets in Git", "They stay in a vault. The rest is open source."],
   ["archive", "A backup every 6 hours", "Encrypted before it leaves the server."],
 ]
@@ -92,7 +92,7 @@ export function underground(phone: boolean): Picture {
   } else {
     body += machine(ax, ay, "pull", "1. ", "Merge", "A pull request is approved", 1, 23) + machine(ax, dy - 18, "box", "2. ", "Build", "GitHub packs it up", 1, 23)
     const [, base] = leftIn
-    body += text(48, base + 32, "3. Live", { size: 14.5, bold: true, color: "deepink" }) + paragraph(48, base + 50, 190, "Flux swaps it in. The old one stops only when the new one works.", { size: 12, color: "deepmuted" }, 16)
+    body += text(48, base + 32, "3. Live", { size: 14.5, bold: true, color: "deepink" }) + paragraph(48, base + 50, 190, "Flux puts it online. The website stays up while it does.", { size: 12, color: "deepmuted" }, 16)
     body += machine(bx, by, "browser", "", "A student opens the site", "Cloudflare meets them first", -1, 23)
     FACTS.forEach(([symbol, title, note], index) => {
       const x = 34 + index * 268

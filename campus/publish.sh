@@ -6,7 +6,8 @@ export GIT_INDEX_FILE
 GIT_INDEX_FILE="$(mktemp -u)"
 trap 'rm -f "$GIT_INDEX_FILE"' EXIT
 
-git --work-tree="$1" add --all --force .
+git --git-dir="$(git rev-parse --absolute-git-dir)" --work-tree="$1" -C "$1" add --all --force .
+[ -n "$(git ls-files :/)" ] || { echo "Nothing to publish in $1" >&2; exit 1; }
 tree="$(git write-tree)"
 if git fetch --quiet --depth 1 origin live 2>/dev/null && [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$tree" ]; then
   echo "Nothing new"

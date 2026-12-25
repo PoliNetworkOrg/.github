@@ -27,6 +27,11 @@ test("the page has its pictures, its anchors and its alternative texts", () => {
   for (const [image] of readme.matchAll(/<img [^>]*>/g)) assert.match(image, /alt="[^"]{10,}"/)
 })
 
+test("no source asks for a width and a theme together", () => {
+  // Whoever picks a dark theme on GitHub would get the phone's size on a desktop.
+  for (const [source] of readme.matchAll(/<source [^>]*>/g)) assert.ok(!(source.includes("prefers-color-scheme") && source.includes("width")), source)
+})
+
 test("the board opens the same search it is drawn from", () => {
   const [, query] = readme.match(/search\?type=issues&amp;q=([^"]+)"/)!
   assert.equal(decodeURIComponent(query.replaceAll("+", " ")), BOARD_SEARCH)
@@ -37,6 +42,8 @@ test("the board has one issue for each project first, and none that is taken", (
   const picked = pickIssues([issue("a", 1, BOARD.labels[1]), issue("a", 2), issue("a", 3), issue("b", 4, BOARD.labels[1]), issue("c", 5, BOARD.labels[0], 1), issue(repo, Number(number))])
   assert.deepEqual(picked.map(({ repository, number: id }) => `${repository}${id}`), ["a2", "b4", "a3"])
   assert.equal(pickIssues([issue("a", 1, BOARD.labels[0], 0, "[Azure] [UI] Fix [this]")])[0].title, "Fix [this]")
+  assert.equal(pickIssues([issue("a", 1, "Help Wanted", 0, "[Bug]")])[0].label, "help wanted")
+  assert.equal(pickIssues([issue("a", 1, "Help Wanted", 0, "[Bug]")])[0].title, "[Bug]")
 })
 
 test("the screen has the newest features and fixes only", () => {
@@ -49,11 +56,12 @@ test("titles written by others are only words, and stay inside their note", () =
   const hostile = "<script>alert(1)</script> \"&' `x` → 🚀 " + "averyveryverylongword".repeat(20)
   const issues = [{ repository: "constructor", number: 1, title: hostile, label: BOARD.labels[0] }]
   for (const phone of [true, false]) {
-    for (const picture of [board(issues, phone), board([], phone), screen([{ repository: "x<y", title: hostile, kind: "New", date: "2026-01-01" }], phone)]) {
+    for (const picture of [board(issues, phone), board([], phone), screen([], phone), screen([{ repository: "x<y", title: hostile, kind: "New", date: "2026-01-01" }], phone)]) {
       assert.doesNotMatch(document(picture, "light"), /<script|NaN|undefined/)
     }
   }
   const style = { size: 16 }
   const lines = clip(writable(hostile), 200, 4, style)
   assert.ok(lines.length <= 4 && lines.every((line) => measure(line, style) <= 200), lines.join("|"))
+  assert.ok(clip("Fix OAUTH_BACKEND_RESOURCE_URI parsing error", 124, 5, { size: 13 }).every((line) => measure(line, { size: 13 }) <= 124))
 })

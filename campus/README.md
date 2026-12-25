@@ -14,6 +14,8 @@ The noticeboard has the open issues labelled `good first issue` or `help wanted`
 
 Every hour, and at every change of this folder on `main`, [a workflow](../.github/workflows/campus.yml) asks GitHub again and publishes both on the [`live`](https://github.com/PoliNetworkOrg/.github/tree/live) branch, which the page reads. `main` is never touched, so there is nothing to approve and its rules stay as they are. If a run fails, the last pictures stay up. **Don't delete the `live` branch**: the page would lose both. Running the workflow by hand brings it back.
 
+GitHub switches off scheduled workflows in a public repository after 60 days without activity. If the board ever looks stuck, `gh workflow enable campus.yml` and then `gh workflow run campus.yml` start it again.
+
 A picture can only have one link, so the board opens the search it is drawn from. To put an issue on the board, give it one of the labels.
 
 ## What to edit
@@ -32,7 +34,7 @@ Then run `node campus/main.ts` and commit the pictures too.
 ## Good to know
 
 - Everything on the map is measured in metres and projected by [`src/iso.ts`](./src/iso.ts). The Trifoglio and the main building are in Leonardo, the gasometer and the sheds in Bovisa. The rest is ours.
-- It is day on a light page and night on a dark one: same drawing, other palette.
+- It is day on a light page and night on a dark one: same drawing, other palette. The cards and the buttons are one file each, which follows the theme by itself: GitHub rewrites the `<source>` of a dark theme and forgets its width.
 - Text is drawn as shapes from [`fonts/glyphs.json`](./fonts/glyphs.json), so no picture carries a font. It is [DM Sans](https://github.com/googlefonts/dm-fonts), like our website, under the [Open Font License](./fonts/OFL.txt). [`fonts/bake.py`](./fonts/bake.py) makes that file again.
 - Animations are CSS only, and stop for readers who ask for less motion.
 

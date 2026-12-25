@@ -27,9 +27,10 @@ async function search(query: string, fields: string): Promise<Node[]> {
     }),
     signal: AbortSignal.timeout(20_000),
   })
-  const result = response.ok ? await response.json() as { data?: { search: { nodes: Node[] } } } : {}
-  if (!result.data) throw new Error(`GitHub search failed (${response.status})`)
-  return result.data.search.nodes.filter(({ repository }) => !repository.isPrivate)
+  const result = response.ok ? await response.json() as { data?: { search: { nodes: (Node | null)[] } } | null; errors?: { message: string }[] } : {}
+  // Half an answer would take notes off the board: better the pictures of an hour ago.
+  if (!result.data || result.errors) throw new Error(`GitHub search failed (${response.status}): ${result.errors?.[0]?.message ?? "no data"}`)
+  return result.data.search.nodes.filter((node): node is Node => node?.repository?.isPrivate === false)
 }
 
 const quoted = (labels: string[]) => labels.map((label) => `"${label}"`).join(",")
@@ -54,8 +55,8 @@ export function pickIssues(nodes: Node[]): Issue[] {
     .filter((issue) => issue.closedByPullRequestsReferences.totalCount === 0 && !BOARD.skip.includes(`${issue.repository.name}#${issue.number}`))
     .map(({ number, title, repository, labels }) => ({
       repository: repository.name, number,
-      title: title.replace(/^(\[[^\]]*\]\s*)+/, "").trim(),
-      label: BOARD.labels.find((label) => labels.nodes.some(({ name }) => name === label)) ?? BOARD.labels[0],
+      title: title.replace(/^(\[[^\]]*\]\s*)+/, "").trim() || title,
+      label: BOARD.labels.find((label) => labels.nodes.some(({ name }) => name.toLowerCase() === label)) ?? BOARD.labels[0],
     }))
     .sort((a, b) => rank(a) - rank(b))
   // First one for each repository, then the seconds.

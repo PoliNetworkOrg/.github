@@ -17,6 +17,7 @@ if (live < 0) {
   for (const [name, svg] of stills()) writeFileSync(join(out, name), svg)
 } else {
   const out = process.argv[live + 1]
+  if (!out) throw new Error("Say where: node campus/main.ts --live <dir>")
   const { issues, merges } = await news()
   mkdirSync(out, { recursive: true })
   // Neither has a night version: a corkboard and a screen look the same with the light off.

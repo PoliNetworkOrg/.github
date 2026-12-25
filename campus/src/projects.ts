@@ -15,17 +15,17 @@ function dashboard(): string {
   let svg = windowFrame(28, 20, 362, 190) + dots(44, 34)
   svg += rect(28, 48, 74, 162, "blueright") + (["Groups", "People", "Regulations", "eSign"]).map((label, index) =>
     (index === 2 ? rect(34, 55 + index * 23, 62, 18, "blueleft", 6) : "") + text(41, 68 + index * 23, label, { size: 9, bold: index === 2, color: "deepink" })).join("")
-  const lines: [indent: number, width: number, color: Color][] = [[0, 62, "blueleft"], [10, 104, "steel"], [10, 88, "steel"], [0, 48, "blueleft"], [10, 96, "steel"], [10, 70, "steel"], [10, 100, "steel"]]
+  const lines: [indent: number, width: number, color: Color][] = [[0, 62, "blueleft"], [10, 104, "steel"], [10, 60, "steel"], [10, 88, "steel"], [0, 48, "blueleft"], [10, 70, "steel"], [10, 100, "steel"]]
   lines.forEach(([indent, width, color], index) => { svg += rect(118 + indent, 62 + index * 15, width, 5, color, 2.5, `opacity=".75"`) })
   const cursor = (x: number, y: number, name: string, color: Color, type: string) =>
     `<g class="${type}">${rect(x, y - 3, 1.8, 13, color)}${rect(x, y - 14, measure(name, { size: 9, bold: true }) + 9, 12, color, 3)}${text(x + 4.5, y - 5, name, { size: 9, bold: true, color: "noteink" })}</g>`
-  svg += cursor(214, 92, "Ada", "yellowleft", "type") + cursor(180, 137, "Enrico", "leaf", "type late")
+  svg += cursor(221, 106, "Ada", "yellowleft", "type") + cursor(203, 136, "Enrico", "glow", "type late")
   svg += rect(256, 58, 118, 160, "note", 3, `stroke="var(--line)"`) + rect(286, 72, 58, 6, "noteink", 2)
   for (const row of range(8)) svg += rect(268, 90 + row * 11, row % 4 === 3 ? 58 : 94, 3.5, "steel", 1.5, `opacity=".5"`)
   return svg
 }
 
-/** A real call: the search box of the website, answered by the API. */
+/** A real call: `tg.groups.search`, in the routers of the backend. */
 function backend(): string {
   let svg = windowFrame(28, 20, 362, 190) + dots(44, 34) + text(209, 38, "backend", { size: 10, bold: true, color: "muted", anchor: "middle" })
   const write = (x: number, y: number, parts: [string, Color][]) => {
@@ -36,7 +36,7 @@ function backend(): string {
       return drawn
     }).join("")
   }
-  svg += write(46, 70, [["await ", "brickleft"], ["api.groups.search.", "ink"], ["query", "brand"], ["({ query: ", "ink"], ["\"analisi\"", "glow"], [" })", "ink"]])
+  svg += write(46, 70, [["await ", "bad"], ["api.tg.groups.search.", "ink"], ["query", "brand"], ["({ query: ", "ink"], ["\"analisi\"", "good"], [" })", "ink"]])
   const rows: [string, IconId][] = [["Analisi 1", "plane"], ["Analisi 2", "plane"], ["Analisi 1 · exam prep", "plane"]]
   rows.forEach(([name], index) => {
     const y = 84 + index * 30
@@ -47,11 +47,11 @@ function backend(): string {
 
 /** Spam goes, questions stay. */
 function telegram(): string {
-  let svg = circle(52, 42, 15, "brickleft") + text(52, 47, "?", { size: 15, bold: true, color: "onbrand", anchor: "middle" })
+  let svg = circle(52, 42, 15, "bad") + text(52, 47, "?", { size: 15, bold: true, color: "onbrand", anchor: "middle" })
   svg += `<g class="spam">${rect(76, 24, 222, 38, "card", 12, `stroke="var(--line)"`)}${text(90, 47.5, "EARN 500 A DAY, WRITE ME!!!", { size: 12.5, bold: true })}${stroke("M88 43H288", "brickright", 2.5)}</g>`
-  svg += pill(306, 33, "Removed", "brickleft", "onbrand")
-  svg += circle(52, 94, 15, "yellowleft") + text(52, 99, "G", { size: 14, bold: true, color: "noteink", anchor: "middle" }) + rect(76, 76, 250, 38, "card", 12, `stroke="var(--line)"`) + text(90, 99.5, "Anyone has notes for Analisi 1?", { size: 12.5 })
-  svg += rect(148, 128, 214, 38, "brand", 12) + text(162, 151.5, "Sure! Sending them now", { size: 12.5, color: "onbrand" }) + circle(384, 146, 15, "leaf") + text(384, 151, "S", { size: 14, bold: true, color: "noteink", anchor: "middle" })
+  svg += pill(306, 33, "Removed", "bad", "onbrand")
+  svg += circle(52, 94, 15, "yellowleft") + text(52, 99, "G", { size: 14, bold: true, color: "noteink", anchor: "middle" }) + rect(76, 76, 250, 38, "card", 12, `stroke="var(--line)"`) + text(90, 99.5, "Does anyone have notes for Analisi 1?", { size: 12.5 })
+  svg += rect(148, 128, 214, 38, "brand", 12) + text(162, 151.5, "Sure! Sending them now", { size: 12.5, color: "onbrand" }) + circle(384, 146, 15, "glow") + text(384, 151, "S", { size: 14, bold: true, color: "noteink", anchor: "middle" })
   return svg
 }
 
@@ -83,7 +83,7 @@ function aule(): string {
     svg += icon("door", 34, y + 3, 20, "brand", 2) + rect(60, y + 10, 24, 6, "line", 3)
     hours.forEach((free, hour) => { svg += rect(95 + hour * 37, y, 33, 26, free ? "leaf" : "line", 7, free ? "" : `opacity=".7"`) + (free ? icon("tick", 95 + hour * 37 + 9, y + 5.5, 15, "note", 3) : "") })
   })
-  return svg + `<g class="now">${rect(219, 36, 2.5, 138, "brickleft", 1)}${circle(220.2, 36, 4.5, "brickleft")}</g>`
+  return svg + `<g class="now">${rect(204, 38, 2.5, 136, "bad", 1)}${circle(205.2, 38, 4, "bad")}</g>`
 }
 
 type Project = { name: string; about: string; stack: string; draw: () => string }
@@ -108,7 +108,7 @@ export function project(id: string): Picture {
     css: ".type{animation:type 1.1s steps(1) infinite}.late{animation-delay:-.6s}@keyframes type{50%{opacity:.25}}"
       + ".row{animation:row 7s ease-out infinite}.r1{animation-delay:.18s}.r2{animation-delay:.36s}@keyframes row{0%{opacity:0;transform:translateY(5px)}5%,100%{opacity:1;transform:none}}"
       + ".spam{animation:spam 6s ease-in-out infinite}@keyframes spam{0%,30%{opacity:1}45%,90%{opacity:.35}}.scan{animation:scan 3s ease-in-out infinite}@keyframes scan{50%{opacity:.45}}"
-      + ".now{animation:now 12s ease-in-out infinite alternate}@keyframes now{to{transform:translateX(37px)}}",
+      + ".now{animation:now 12s ease-in-out infinite alternate}@keyframes now{to{transform:translateX(9px)}}",
   }
 }
 

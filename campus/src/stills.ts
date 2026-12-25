@@ -6,17 +6,17 @@ import { underground } from "./underground.ts"
 /** Every picture that changes only when somebody changes this program. */
 export function stills(): Map<string, string> {
   const files = new Map<string, string>()
-  const themes = (name: string, picture: Picture) => {
-    files.set(`${name}-light.svg`, document(picture, "light"))
-    files.set(`${name}-dark.svg`, document(picture, "dark"))
-  }
+  // GitHub rewrites every <source> that asks for a dark theme and drops its other conditions, such as the width.
+  // So whatever changes size on a phone is one picture that follows the theme by itself.
+  const both = (name: string, picture: Picture) => files.set(`${name}.svg`, document(picture, "auto"))
   for (const [name, draw] of Object.entries({ hero, underground })) {
-    themes(name, draw(false))
+    files.set(`${name}-light.svg`, document(draw(false), "light"))
+    files.set(`${name}-dark.svg`, document(draw(false), "dark"))
     files.set(`${name}-phone.svg`, document(draw(true), "auto"))
   }
-  for (const id of Object.keys(PROJECTS)) themes(`project-${id}`, project(id))
-  themes("button-start", button("Open your first PR", "pull", true))
-  themes("button-look", button("Look under the campus", "box", false))
-  themes("button-join", button("Join PoliNetwork", "door", false))
+  for (const id of Object.keys(PROJECTS)) both(`project-${id}`, project(id))
+  both("button-start", button("Open your first PR", "pull", true))
+  both("button-look", button("Look under the campus", "box", false))
+  both("button-join", button("Join PoliNetwork", "door", false))
   return files
 }

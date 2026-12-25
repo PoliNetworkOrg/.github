@@ -5,7 +5,6 @@
   "engines": { "node": ">=22.18" },
   "scripts": {
     "draw": "node main.ts",
-    "offline": "node main.ts --offline",
     "test": "node --test"
   }
 }
