@@ -1,78 +1,51 @@
-<p align="center">
-  <img src="./banner.svg" alt="" width="900">
-</p>
+# PoliNetwork: the open source campus
 
-# PoliNetwork
-
-<p align="center">
-  <strong>Costruiamo strumenti per chi studia al Polimi.</strong>
+<p>
+<a href="#start-here"><picture><source media="(max-width: 640px)" srcset="./campus/hero-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./campus/hero-dark.svg"><img src="./campus/hero-light.svg" width="100%" align="top" alt="An imaginary campus with a building for each big project: Website, Dashboard, Backend, Telegram bot and Infrastructure. Rankings, TOL and Aule share one. Built by students. Built for students. Build with us."></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://polinetwork.org/">Sito ufficiale</a> ·
-  <a href="https://polinetwork.org/gruppi">Gruppi</a> ·
-  <a href="https://polinetwork.org/materiali">Materiali</a> ·
-  <a href="https://polinetwork.org/unisciti">Unisciti a noi</a>
+<a href="#start-here"><picture><source media="(max-width: 640px)" srcset="./campus/button-start.svg" width="100%"><img src="./campus/button-start.svg" width="32.8%" align="top" alt="Open your first PR"></picture></a>
+<a href="#under-the-campus"><picture><source media="(max-width: 640px)" srcset="./campus/button-look.svg" width="100%"><img src="./campus/button-look.svg" width="32.8%" align="top" alt="Look under the campus"></picture></a>
+<a href="https://polinetwork.org/en/unisciti"><picture><source media="(max-width: 640px)" srcset="./campus/button-join.svg" width="100%"><img src="./campus/button-join.svg" width="32.8%" align="top" alt="Join PoliNetwork"></picture></a>
 </p>
 
-## Cos'è PoliNetwork
-Una community di studenti del Politecnico di Milano che offre aiuto agli studenti che hanno o avranno accesso all'ateneo.
+We are students at Politecnico di Milano, and we got tired of waiting for better tools. So we build them, keep the server alive, and leave the code open for you to improve.
 
-### Quali sono gli obiettivi di PoliNetwork
-Ci proponiamo di rispondere nel modo più esaustivo possibile alle domande e alle perplessità di quelli che stanno per intraprendere il nuovo percorso universitario, dando la possibilità, anche a quelli che hanno incominciato il loro viaggio da un po', di veder chiariti i propri dubbi.
-L'obiettivo più grande resta quello di creare, attraverso l'uso di piattaforme social quali Telegram, Whatsapp, Facebook e Discord, una rete vasta e compatta di studenti che possano liberamente confrontarsi e supportarsi a vicenda, condividendo le proprie esperienze e conoscenze nel rispetto dell'altro.
+## What we build
 
-### Che tipo di informazioni puoi trovare e dove cercarle
+<p align="center">
+<a href="https://github.com/PoliNetworkOrg/admin"><picture><source media="(max-width: 640px)" srcset="./campus/project-admin.svg" width="100%"><img src="./campus/project-admin.svg" width="49.4%" align="top" alt="Dashboard. Hundreds of groups, all our volunteers, and a LaTeX editor where we write the rules together, live."></picture></a>
+<a href="https://github.com/PoliNetworkOrg/backend"><picture><source media="(max-width: 640px)" srcset="./campus/project-backend.svg" width="100%"><img src="./campus/project-backend.svg" width="49.4%" align="top" alt="Backend. One typed API behind the website, the dashboard and the bot. Change it, and the compiler tells everyone."></picture></a>
+<a href="https://github.com/PoliNetworkOrg/telegram"><picture><source media="(max-width: 640px)" srcset="./campus/project-telegram.svg" width="100%"><img src="./campus/project-telegram.svg" width="49.4%" align="top" alt="Telegram bot. Learns the spam campaigns hitting our groups, and stops them everywhere at once."></picture></a>
+<a href="https://github.com/PoliNetworkOrg/auth"><picture><source media="(max-width: 640px)" srcset="./campus/project-auth.svg" width="100%"><img src="./campus/project-auth.svg" width="49.4%" align="top" alt="Auth. Our own identity provider. One account, or one fingerprint, for every service we run."></picture></a>
+<a href="https://github.com/PoliNetworkOrg/web"><picture><source media="(max-width: 640px)" srcset="./campus/project-web.svg" width="100%"><img src="./campus/project-web.svg" width="49.4%" align="top" alt="Website. Where new students land: groups, guides and answers, in Italian and English."></picture></a>
+<a href="https://github.com/orgs/PoliNetworkOrg/repositories"><picture><source media="(max-width: 640px)" srcset="./campus/project-more.svg" width="100%"><img src="./campus/project-more.svg" width="49.4%" align="top" alt="And many more. Rankings, practice for the admission test, free classrooms, and everything else we look after: Rankings, TOL Project, Aule, Glass, Vault, eSign, WeBeep Sync, Live."></picture></a>
+</p>
 
-Il target delle informazioni fornite da PoliNetwork riflette il carattere delle domande a noi rivolte (per questo motivo invitiamo periodicamente gli utenti a rispondere al questionario disponibile al seguente link:).
--test d'ingresso e preparazione
--immatricolazione
--corsi di recupero e ripasso
--borse di studio
--versamento delle tasse
--materiale universitario
--residenze
--sport
--progetti e associazioni studenti
--indicazioni per residenti all'estero e studenti stranieri.
+## Under the campus
 
-Le informazioni sono facilmente reperibili sul sito ufficiale https://polinetwork.org
-Le risposte alle domande più frequenti sono disponibili all'indirizzo https://polinetwork.org/faq/
+<p>
+<a href="https://github.com/PoliNetworkOrg/polinetwork-cd"><picture><source media="(max-width: 640px)" srcset="./campus/underground-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./campus/underground-dark.svg"><img src="./campus/underground-light.svg" width="100%" align="top" alt="Under the campus, one server runs the website, the dashboard, the bot, Auth, the backend and the short links. You merge a pull request, GitHub builds it, and Flux puts it live. No web or SSH port is open to the internet, no secret is in Git, and an encrypted backup leaves every 6 hours."></picture></a>
+</p>
 
-### Come contattarci
+A real server with real users, and you can read every line: [the cluster](https://github.com/PoliNetworkOrg/polinetwork-cd), [the cloud](https://github.com/PoliNetworkOrg/terraform), and [how it all works](https://docs.polinetwork.org/docs/infrastructure/Introduction).
 
-https://polinetwork.org/contatti
+## Start here
 
-## Progetti in evidenza
+<p>
+<a href="https://github.com/search?type=issues&amp;q=org%3APoliNetworkOrg+is%3Aissue+is%3Aopen+archived%3Afalse+no%3Aassignee+label%3A%22good+first+issue%22%2C%22help+wanted%22+-label%3A%22security%22"><picture><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/PoliNetworkOrg/.github/live/board-phone.svg"><img src="https://raw.githubusercontent.com/PoliNetworkOrg/.github/live/board.svg" width="100%" align="top" alt="A noticeboard with open issues for newcomers, updated automatically. Open the full list."></picture></a>
+</p>
 
-| Progetto | A cosa serve |
-| --- | --- |
-| [**Aule**](https://github.com/PoliNetworkOrg/aule) | Trova un’aula libera per studiare tra una lezione e l’altra. |
-| [**The TOL Project**](https://github.com/PoliNetworkOrg/TheTOLProject) | Allenati con un simulatore gratuito del test di ammissione a Ingegneria. |
-| [**Graduatorie Polimi**](https://github.com/PoliNetworkOrg/Rankings) | Consulta l’archivio delle graduatorie di ammissione. |
-| [**Web**](https://github.com/PoliNetworkOrg/web) | Segui lo sviluppo dei siti di PoliNetwork. |
-| [**PoliNetwork Auth**](https://github.com/PoliNetworkOrg/auth) | Scopri il servizio che gestisce l’accesso ai servizi PoliNetwork. |
+<p align="center">
+<a href="mailto:it@polinetwork.org"><picture><source media="(max-width: 640px)" srcset="./campus/way-team.svg" width="100%"><img src="./campus/way-team.svg" width="49.4%" align="top" alt="Join the IT group. Write to it@polinetwork.org and come into the group. You will find our IT team there too."></picture></a>
+<a href="https://github.com/search?type=issues&amp;q=org%3APoliNetworkOrg+is%3Aissue+is%3Aopen+archived%3Afalse+no%3Aassignee+label%3A%22good+first+issue%22%2C%22help+wanted%22+-label%3A%22security%22"><picture><source media="(max-width: 640px)" srcset="./campus/way-solo.svg" width="100%"><img src="./campus/way-solo.svg" width="49.4%" align="top" alt="Go on your own. Take a note, fork the repository and open a pull request. You don't have to ask first."></picture></a>
+</p>
 
-[Tutti i repository](https://github.com/orgs/PoliNetworkOrg/repositories) · [Raccolta dei progetti della community](https://polinetwork.org/progetti)
+First time? [The contributing guide](https://docs.polinetwork.org/docs/projects/contributing) shows you around, and **[it@polinetwork.org](mailto:it@polinetwork.org)** answers the rest.
 
-## Contribute
+<p>
+<a href="https://github.com/search?type=pullrequests&amp;q=org%3APoliNetworkOrg+is%3Apr+is%3Amerged+archived%3Afalse&amp;s=updated&amp;o=desc"><picture><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/PoliNetworkOrg/.github/live/screen-phone.svg"><img src="https://raw.githubusercontent.com/PoliNetworkOrg/.github/live/screen.svg" width="100%" align="top" alt="A screen with the last features and fixes that students merged, updated automatically. Open the full list."></picture></a>
+</p>
 
-Do you want to contribute to PoliNetwork? [Join us!](https://polinetwork.org/en/unisciti)
-
-
-- **Vuoi dare una mano con il codice?** Parti dalla [documentazione tecnica](https://github.com/PoliNetworkOrg/docs) o scegli una [issue aperta senza assegnatario](https://github.com/search?q=org%3APoliNetworkOrg+is%3Aissue+is%3Aopen+archived%3Afalse+no%3Aassignee&type=issues).
-- **Hai trovato un bug o hai un’idea?** Apri un’issue nel repository del progetto. Per i bug, indica cosa ti aspettavi e cosa hai osservato.
-- **Vuoi collaborare con l’associazione?** Puoi aiutarci anche con design, guide e materiali di studio. [Unisciti a PoliNetwork](https://polinetwork.org/unisciti).
-
-
-| Assign | Open issues                                                                             | Open PRs                                                                             |
-| -- |-----------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
-| **All** | [Link](https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3APoliNetworkOrg+archived%3Afalse) | [Link](https://github.com/issues?q=is%3Aopen+is%3Apr+org%3APoliNetworkOrg+archived%3Afalse) |
-| _None_ | [Link](https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3APoliNetworkOrg+archived%3Afalse+no%3Aassignee) | [Link](https://github.com/pulls?q=is%3Aopen+is%3Apr+org%3APoliNetworkOrg+archived%3Afalse+no%3Aassignee) |
-| _Me_ | [Link](https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3APoliNetworkOrg+archived%3Afalse+assignee%3A%40me) | [Link](https://github.com/pulls?q=is%3Aopen+is%3Apr+org%3APoliNetworkOrg+archived%3Afalse+assignee%3A%40me) |
-
-_________________
-
-### Archived
-
-You can find some archived repos at https://github.com/orgs/PoliNetworkArchive/
+<p align="center"><sub>Made by students. Not an official channel of Politecnico di Milano. <a href="https://github.com/PoliNetworkOrg/.github/tree/main/campus#readme">See how this page draws itself</a>.</sub></p>

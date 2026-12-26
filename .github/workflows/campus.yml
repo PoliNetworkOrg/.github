@@ -1,0 +1,51 @@
+name: Campus
+
+on:
+  schedule:
+    - cron: "23 * * * *" # Every hour, away from the top of it, when GitHub's queues are full.
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["campus/**", ".github/workflows/campus.yml"]
+  pull_request:
+    paths: ["campus/**", "profile/**", ".github/workflows/campus.yml"]
+
+permissions: {}
+
+concurrency:
+  group: campus-${{ github.ref }}
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: node --test campus/test/*.test.ts
+      - run: node campus/main.ts --live "$RUNNER_TEMP/live"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  live:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # Pushes the live branch, and nothing else.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: node campus/main.ts --live "$RUNNER_TEMP/live"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: campus/publish.sh "$RUNNER_TEMP/live"
