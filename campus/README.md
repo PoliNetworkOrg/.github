@@ -24,7 +24,7 @@ A picture can only have one link, so the board opens the search it is drawn from
 | --- | --- |
 | The text of the page | [`profile/README.md`](../profile/README.md) |
 | What the board and the screen show | [`config.ts`](./config.ts) |
-| The projects | [`src/projects.ts`](./src/projects.ts), and their alternative text in the page |
+| The projects, and the two ways in | [`src/projects.ts`](./src/projects.ts), and their alternative text in the page |
 | The infrastructure | [`src/underground.ts`](./src/underground.ts) |
 | The map | [`src/hero.ts`](./src/hero.ts) and [`src/buildings.ts`](./src/buildings.ts) |
 | The colours | [`src/svg.ts`](./src/svg.ts) |

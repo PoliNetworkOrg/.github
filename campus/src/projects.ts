@@ -105,6 +105,28 @@ function more(): string {
   return svg
 }
 
+/** A letter to the IT team, and the group on the other side. */
+function letter(): string {
+  let svg = stroke("M214 98C246 60 262 126 292 92", "brand", 2, `stroke-dasharray="1 8" class="send"`)
+  svg += rect(41, 64, 168, 96, "shade", 10, `opacity=".12"`) + rect(38, 58, 168, 98, "blueright", 10)
+  svg += `<g class="lift">${rect(52, 24, 140, 104, "note", 6, `stroke="var(--line)"`)}${text(64, 45, "To: IT team", { size: 10.5, bold: true, color: "notemuted" })}${text(64, 65, "Hi! I'd like to", { size: 13, bold: true, color: "noteink" })}${text(64, 82, "build with you.", { size: 13, bold: true, color: "noteink" })}</g>`
+  svg += `<path d="M38 82L122 128L206 82V146a10 10 0 0 1 -10 10H48a10 10 0 0 1 -10 -10z" fill="${v("blueleft")}"/>` + stroke("M42 153L104 118M202 153L140 118", "blueright", 1.6)
+  const people: [x: number, y: number, shirt: Color][] = [[318, 62, "yellowleft"], [362, 62, "glow"], [318, 108, "blue"]]
+  svg += rect(290, 34, 102, 104, "card", 18, `stroke="var(--line)"`)
+  for (const [x, y, shirt] of people) svg += circle(x, y, 17, shirt) + circle(x, y - 4, 5.4, "noteink") + `<path d="M${x - 9} ${y + 10}a9 8 0 0 1 18 0z" fill="${v("noteink")}"/>`
+  return svg + `<g class="scan">${circle(362, 108, 16, "card", `stroke="var(--brand)" stroke-width="2" stroke-dasharray="4 4"`)}${text(362, 112, "you", { size: 11, bold: true, color: "brand", anchor: "middle" })}</g>`
+}
+
+/** A branch that leaves `main` and comes back. */
+function branch(): string {
+  let svg = stroke("M24 134H394", "steel", 5, `opacity=".6"`) + stroke("M92 134C126 134 118 72 152 72H254C288 72 280 134 314 134", "brand", 5)
+  for (const x of [48, 92, 200]) svg += circle(x, 134, 8, "card", `stroke="var(--steel)" stroke-width="4"`)
+  for (const x of [166, 203, 240]) svg += circle(x, 72, 8, "card", `stroke="var(--brand)" stroke-width="4"`)
+  svg += circle(314, 134, 17, "good") + icon("tick", 303.5, 123.5, 21, "card", 3)
+  svg += pill(150, 32, "your first change", "brand", "onbrand", 12) + text(26, 160, "main", { size: 12, bold: true, color: "muted" })
+  return svg + `<g class="scan">${pill(322, 88, "Merged", "good", "card", 12)}</g>`
+}
+
 type Project = { name: string; about: string; stack: string; draw: () => string }
 export const PROJECTS: Record<string, Project> = {
   admin: { name: "Dashboard", about: "Hundreds of groups, all our volunteers, and a LaTeX editor where we write the rules together, live.", stack: "TanStack Start · React", draw: dashboard },
@@ -115,8 +137,13 @@ export const PROJECTS: Record<string, Project> = {
   more: { name: "And many more", about: "Rankings, practice for the admission test, free classrooms, and everything else we look after.", stack: "Open them all", draw: more },
 }
 
-export function project(id: string): Picture {
-  const { name, about, stack, draw } = PROJECTS[id]
+/** The two ways in, under the noticeboard. */
+export const WAYS: Record<string, Project> = {
+  team: { name: "Join the IT group", about: "Write us an email and come into the group. You will find our IT team there too.", stack: "it@polinetwork.org", draw: letter },
+  solo: { name: "Go on your own", about: "Take a note, fork the repository and open a pull request. You don't have to ask first.", stack: "Pick an issue", draw: branch },
+}
+
+export function card({ name, about, stack, draw }: Project): Picture {
   const height = 270
   let body = `<defs><linearGradient id="stage" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${v("skytop")}"/><stop offset="1" stop-color="${v("skylow")}"/></linearGradient><clipPath id="frame"><path d="M4 ${STAGE}V20a16 16 0 0 1 16 -16H398a16 16 0 0 1 16 16V${STAGE}z"/></clipPath></defs>`
   body += rect(4.5, 4.5, WIDTH - 9, height - 9, "card", 16, `stroke="var(--line)"`) + `<g clip-path="url(#frame)"><path d="M4 4H414V${STAGE}H4z" fill="url(#stage)"/>${draw()}</g>`
@@ -126,7 +153,7 @@ export function project(id: string): Picture {
     width: WIDTH, height, body, title: `${name}. ${about}`,
     css: ".type{animation:type 1.1s steps(1) infinite}.late{animation-delay:-.6s}@keyframes type{50%{opacity:.25}}"
       + ".row{animation:row 7s ease-out infinite}.r1{animation-delay:.18s}.r2{animation-delay:.36s}@keyframes row{0%{opacity:0;transform:translateY(5px)}5%,100%{opacity:1;transform:none}}"
-      + ".spam{animation:spam 6s ease-in-out infinite}@keyframes spam{0%,30%{opacity:1}45%,90%{opacity:.35}}.scan{animation:scan 3s ease-in-out infinite}@keyframes scan{50%{opacity:.45}}",
+      + ".spam{animation:spam 6s ease-in-out infinite}@keyframes spam{0%,30%{opacity:1}45%,90%{opacity:.35}}.lift{animation:lift 5s ease-in-out infinite}@keyframes lift{50%{transform:translateY(-6px)}}.send{animation:send 1.6s linear infinite}@keyframes send{to{stroke-dashoffset:-18}}.scan{animation:scan 3s ease-in-out infinite}@keyframes scan{50%{opacity:.45}}",
   }
 }
 

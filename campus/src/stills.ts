@@ -1,5 +1,5 @@
 import { hero } from "./hero.ts"
-import { PROJECTS, button, project } from "./projects.ts"
+import { PROJECTS, WAYS, button, card } from "./projects.ts"
 import { document, type Picture } from "./svg.ts"
 import { underground } from "./underground.ts"
 
@@ -14,7 +14,8 @@ export function stills(): Map<string, string> {
     files.set(`${name}-dark.svg`, document(draw(false), "dark"))
     files.set(`${name}-phone.svg`, document(draw(true), "auto"))
   }
-  for (const id of Object.keys(PROJECTS)) both(`project-${id}`, project(id))
+  for (const [id, project] of Object.entries(PROJECTS)) both(`project-${id}`, card(project))
+  for (const [id, way] of Object.entries(WAYS)) both(`way-${id}`, card(way))
   both("button-start", button("Open your first PR", "pull", true))
   both("button-look", button("Look under the campus", "box", false))
   both("button-join", button("Join PoliNetwork", "door", false))

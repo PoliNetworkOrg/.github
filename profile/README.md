@@ -20,10 +20,8 @@ We are students at Politecnico di Milano, and we got tired of waiting for better
 <a href="https://github.com/PoliNetworkOrg/telegram"><picture><source media="(max-width: 640px)" srcset="./campus/project-telegram.svg" width="100%"><img src="./campus/project-telegram.svg" width="49.4%" align="top" alt="Telegram bot. Learns the spam campaigns hitting our groups, and stops them everywhere at once."></picture></a>
 <a href="https://github.com/PoliNetworkOrg/auth"><picture><source media="(max-width: 640px)" srcset="./campus/project-auth.svg" width="100%"><img src="./campus/project-auth.svg" width="49.4%" align="top" alt="Auth. Our own identity provider. One account, or one fingerprint, for every service we run."></picture></a>
 <a href="https://github.com/PoliNetworkOrg/web"><picture><source media="(max-width: 640px)" srcset="./campus/project-web.svg" width="100%"><img src="./campus/project-web.svg" width="49.4%" align="top" alt="Website. Where new students land: groups, guides and answers, in Italian and English."></picture></a>
-<a href="https://github.com/orgs/PoliNetworkOrg/repositories"><picture><source media="(max-width: 640px)" srcset="./campus/project-more.svg" width="100%"><img src="./campus/project-more.svg" width="49.4%" align="top" alt="And many more. Rankings, practice for the admission test, free classrooms, and everything else we look after."></picture></a>
+<a href="https://github.com/orgs/PoliNetworkOrg/repositories"><picture><source media="(max-width: 640px)" srcset="./campus/project-more.svg" width="100%"><img src="./campus/project-more.svg" width="49.4%" align="top" alt="And many more. Rankings, practice for the admission test, free classrooms, and everything else we look after: Rankings, TOL Project, Aule, Glass, Vault, eSign, WeBeep Sync, Live."></picture></a>
 </p>
-
-Also on campus: [Rankings](https://github.com/PoliNetworkOrg/Rankings), every admission ranking in one place · [TOL Project](https://github.com/PoliNetworkOrg/TheTOLProject), a simulator of the admission test · [Aule](https://github.com/PoliNetworkOrg/aule), the classrooms that are free right now · [Glass](https://github.com/PoliNetworkOrg/glass), liquid glass for React · [Vault](https://github.com/PoliNetworkOrg/vault), our own face for Vaultwarden · [eSign](https://github.com/PoliNetworkOrg/esign), signatures with an ID card · [WeBeep Sync](https://github.com/PoliNetworkOrg/webeep-sync), a prototype that needs you · [Live](https://github.com/PoliNetworkOrg/live-audience), polls for our presentations · [everything else](https://github.com/orgs/PoliNetworkOrg/repositories)
 
 ## Under the campus
 
@@ -39,42 +37,15 @@ A real server with real users, and you can read every line: [the cluster](https:
 <a href="https://github.com/search?type=issues&amp;q=org%3APoliNetworkOrg+is%3Aissue+is%3Aopen+archived%3Afalse+no%3Aassignee+label%3A%22good+first+issue%22%2C%22help+wanted%22+-label%3A%22security%22"><picture><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/PoliNetworkOrg/.github/live/board-phone.svg"><img src="https://raw.githubusercontent.com/PoliNetworkOrg/.github/live/board.svg" width="100%" align="top" alt="A noticeboard with open issues for newcomers, updated automatically. Open the full list."></picture></a>
 </p>
 
-Never done this before? That is what the board is for.
+<p align="center">
+<a href="mailto:it@polinetwork.org"><picture><source media="(max-width: 640px)" srcset="./campus/way-team.svg" width="100%"><img src="./campus/way-team.svg" width="49.4%" align="top" alt="Join the IT group. Write to it@polinetwork.org and come into the group. You will find our IT team there too."></picture></a>
+<a href="https://github.com/search?type=issues&amp;q=org%3APoliNetworkOrg+is%3Aissue+is%3Aopen+archived%3Afalse+no%3Aassignee+label%3A%22good+first+issue%22%2C%22help+wanted%22+-label%3A%22security%22"><picture><source media="(max-width: 640px)" srcset="./campus/way-solo.svg" width="100%"><img src="./campus/way-solo.svg" width="49.4%" align="top" alt="Go on your own. Take a note, fork the repository and open a pull request. You don't have to ask first."></picture></a>
+</p>
 
-1. **Take a note.** [Pick an issue](https://github.com/search?type=issues&q=org%3APoliNetworkOrg+is%3Aissue+is%3Aopen+archived%3Afalse+no%3Aassignee+label%3A%22good+first+issue%22%2C%22help+wanted%22+-label%3A%22security%22) and comment that you are on it. A typo, a translation or a button that screen readers can't find counts just as much.
-2. **Make one small change.** Fork the repository and follow its README. If you are lost, [the docs](https://docs.polinetwork.org/docs/projects/contributing) tell you what lives where.
-3. **Run the checks, open the pull request.** Say what you changed and how you tried it. Once it is merged, students use it.
-
-<details>
-<summary>Show me the commands</summary>
-
-<br>
-
-With [Aule](https://github.com/PoliNetworkOrg/aule), which needs no accounts and no database. You need Git, [Node.js](https://nodejs.org/) 22.18 or later, [pnpm](https://pnpm.io/installation) and the [GitHub CLI](https://cli.github.com/).
-
-```sh
-gh repo fork PoliNetworkOrg/aule --clone && cd aule
-git switch -c fix/my-first-change
-pnpm install --frozen-lockfile
-pnpm dev                    # try it while you edit
-pnpm lint && pnpm build     # the checks
-
-git add --all
-git commit -m "fix: describe what you changed"
-git push -u origin HEAD
-gh pr create --web
-```
-
-</details>
-
-<br>
+First time? [The contributing guide](https://docs.polinetwork.org/docs/projects/contributing) shows you around, and **[it@polinetwork.org](mailto:it@polinetwork.org)** answers the rest.
 
 <p>
 <a href="https://github.com/search?type=pullrequests&amp;q=org%3APoliNetworkOrg+is%3Apr+is%3Amerged+archived%3Afalse&amp;s=updated&amp;o=desc"><picture><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/PoliNetworkOrg/.github/live/screen-phone.svg"><img src="https://raw.githubusercontent.com/PoliNetworkOrg/.github/live/screen.svg" width="100%" align="top" alt="A screen with the last features and fixes that students merged, updated automatically. Open the full list."></picture></a>
 </p>
 
-## Come in
-
-[Join us](https://polinetwork.org/en/unisciti) · [Website](https://polinetwork.org/en) · [Groups](https://polinetwork.org/en/gruppi) · [Study materials](https://polinetwork.org/en/materiali) · [Technical docs](https://docs.polinetwork.org) · [Contact](https://polinetwork.org/en/contatti) · [Archive](https://github.com/PoliNetworkArchive)
-
-<sub>Run by students, not an official channel of Politecnico di Milano. The campus is imaginary, the board and the screen are not: <a href="https://github.com/PoliNetworkOrg/.github/tree/main/campus#readme">how it is drawn</a>.</sub>
+<p align="center"><sub>Made by students. Not an official channel of Politecnico di Milano. <a href="https://github.com/PoliNetworkOrg/.github/tree/main/campus#readme">See how this page draws itself</a>.</sub></p>
