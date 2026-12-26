@@ -2,6 +2,9 @@
 
 <p>
 <a href="#start-here"><picture><source media="(max-width: 640px)" srcset="./campus/hero-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./campus/hero-dark.svg"><img src="./campus/hero-light.svg" width="100%" align="top" alt="An imaginary campus with a building for each big project: Website, Dashboard, Backend, Telegram bot and Infrastructure. Rankings, TOL and Aule share one. Built by students. Built for students. Build with us."></picture></a>
+</p>
+
+<p align="center">
 <a href="#start-here"><picture><source media="(max-width: 640px)" srcset="./campus/button-start.svg" width="100%"><img src="./campus/button-start.svg" width="32.8%" align="top" alt="Open your first PR"></picture></a>
 <a href="#under-the-campus"><picture><source media="(max-width: 640px)" srcset="./campus/button-look.svg" width="100%"><img src="./campus/button-look.svg" width="32.8%" align="top" alt="Look under the campus"></picture></a>
 <a href="https://polinetwork.org/en/unisciti"><picture><source media="(max-width: 640px)" srcset="./campus/button-join.svg" width="100%"><img src="./campus/button-join.svg" width="32.8%" align="top" alt="Join PoliNetwork"></picture></a>
@@ -11,7 +14,7 @@ We are students at Politecnico di Milano, and we got tired of waiting for better
 
 ## What we build
 
-<p>
+<p align="center">
 <a href="https://github.com/PoliNetworkOrg/admin"><picture><source media="(max-width: 640px)" srcset="./campus/project-admin.svg" width="100%"><img src="./campus/project-admin.svg" width="49.4%" align="top" alt="Dashboard. Hundreds of groups, all our volunteers, and a LaTeX editor where we write the rules together, live."></picture></a>
 <a href="https://github.com/PoliNetworkOrg/backend"><picture><source media="(max-width: 640px)" srcset="./campus/project-backend.svg" width="100%"><img src="./campus/project-backend.svg" width="49.4%" align="top" alt="Backend. One typed API behind the website, the dashboard and the bot. Change it, and the compiler tells everyone."></picture></a>
 <a href="https://github.com/PoliNetworkOrg/telegram"><picture><source media="(max-width: 640px)" srcset="./campus/project-telegram.svg" width="100%"><img src="./campus/project-telegram.svg" width="49.4%" align="top" alt="Telegram bot. Learns the spam campaigns hitting our groups, and stops them everywhere at once."></picture></a>
