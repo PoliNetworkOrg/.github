@@ -73,17 +73,36 @@ function website(): string {
   return svg + rect(119, 143, 180, 26, "card", 13, `stroke="var(--brand)" stroke-width="1.5"`) + icon("search", 129, 149, 14, "brand", 2.4) + text(150, 160.4, "Architecture", { size: 11.5, color: "muted" }) + rect(218, 149.5, 1.6, 13, "brand", 0, `class="type"`)
 }
 
-/** Rooms and hours: green is a free seat. */
-function aule(): string {
-  let svg = ""
-  const next = [[0, 1, 1, 0, 0, 1, 1, 0], [1, 1, 0, 0, 1, 1, 0, 1], [0, 0, 1, 1, 1, 0, 0, 0], [1, 0, 0, 1, 1, 1, 0, 1]]
-  for (const hour of range(8)) svg += text(112 + hour * 37, 32, String(9 + hour), { size: 11, bold: true, color: "muted", anchor: "middle" })
-  next.forEach((hours, room) => {
-    const y = 42 + room * 32
-    svg += icon("door", 34, y + 3, 20, "brand", 2) + rect(60, y + 10, 24, 6, "line", 3)
-    hours.forEach((free, hour) => { svg += rect(95 + hour * 37, y, 33, 26, free ? "leaf" : "line", 7, free ? "" : `opacity=".7"`) + (free ? icon("tick", 95 + hour * 37 + 9, y + 5.5, 15, "note", 3) : "") })
-  })
-  return svg + `<g class="now">${rect(204, 38, 2.5, 136, "bad", 1)}${circle(205.2, 38, 4, "bad")}</g>`
+/** Three of the others at work, and the names of a few more. */
+function more(): string {
+  const tile = (x: number, name: string, inside: string) =>
+    `<g transform="translate(${x} 20)">${rect(2, 4, 118, 112, "shade", 11, `opacity=".12"`)}${rect(0, 0, 118, 112, "card", 11, `stroke="var(--line)"`)}${text(12, 21, name, { size: 13, bold: true })}${inside}</g>`
+  // A ranking, and the row that everybody looks for: their own.
+  const rows = range(4).map((row) => {
+    const mine = row === 2
+    const y = 32 + row * 18
+    return (mine ? rect(6, y, 106, 17, "brand", 5) : "") + text(13, y + 12.4, String(row + 1), { size: 10, bold: true, color: mine ? "onbrand" : "muted" })
+      + (mine ? text(30, y + 12.4, "That's you!", { size: 10.5, bold: true, color: "onbrand" }) : rect(30, y + 6, [54, 44, 0, 36][row], 5, "steel", 2.5, `opacity=".55"`) + rect(94, y + 6, 12, 5, "steel", 2.5, `opacity=".55"`))
+  }).join("")
+  // A question of the admission test, with its four answers.
+  const answers = ["A", "B", "C", "D"].map((letter, index) => {
+    const y = 47 + index * 15
+    const right = index === 1
+    return circle(18, y + 5, 5.8, right ? "good" : "skylow", right ? "" : `stroke="var(--line)"`) + (right ? icon("tick", 13.6, y + 0.8, 8.6, "card", 3.6) : text(18, y + 7.7, letter, { size: 7.5, bold: true, color: "muted", anchor: "middle" }))
+      + rect(30, y + 2.5, [58, 70, 46, 64][index], 5, right ? "good" : "steel", 2.5, right ? "" : `opacity=".55"`)
+  }).join("")
+  // Rooms and hours: green is a free seat.
+  const free = [[0, 1, 1, 0, 1], [1, 1, 0, 0, 1], [0, 0, 1, 1, 0], [1, 0, 1, 1, 1]]
+  const rooms = free.map((hours, room) => hours.map((seat, hour) => rect(11 + hour * 19.6, 32 + room * 18, 17, 15, seat ? "leaf" : "line", 4, seat ? "" : `opacity=".7"`)).join("")).join("")
+  let svg = tile(26, "Rankings", rows) + tile(150, "TOL Project", rect(12, 32, 92, 5, "ink", 2.5, `opacity=".8"`) + answers) + tile(274, "Aule", rooms)
+  const names = ["Glass", "Vault", "eSign", "WeBeep Sync", "Live"]
+  const style = { size: 11, bold: true }
+  let at = (WIDTH - names.reduce((sum, name) => sum + measure(name, style) + 24, -8)) / 2
+  for (const name of names) {
+    svg += pill(at, 144, name, "brand", "onbrand")
+    at += measure(name, style) + 24
+  }
+  return svg
 }
 
 type Project = { name: string; about: string; stack: string; draw: () => string }
@@ -93,7 +112,7 @@ export const PROJECTS: Record<string, Project> = {
   telegram: { name: "Telegram bot", about: "Learns the spam campaigns hitting our groups, and stops them everywhere at once.", stack: "TypeScript · grammY · Redis", draw: telegram },
   auth: { name: "Auth", about: "Our own identity provider. One account, or one fingerprint, for every service we run.", stack: "Better Auth · OpenID Connect", draw: auth },
   web: { name: "Website", about: "Where new students land: groups, guides and answers, in Italian and English.", stack: "TanStack Start · Tailwind CSS", draw: website },
-  aule: { name: "Aule", about: "It's 11:15 and you need a desk. This finds the classrooms that are free on your campus.", stack: "React · Vite", draw: aule },
+  more: { name: "And many more", about: "Rankings, practice for the admission test, free classrooms, and everything else we look after.", stack: "Open them all", draw: more },
 }
 
 export function project(id: string): Picture {
@@ -104,11 +123,10 @@ export function project(id: string): Picture {
   body += text(22, STAGE + 32, name, { size: 21, bold: true }) + text(396, STAGE + 30, stack, { size: 11.5, bold: true, color: "brand", anchor: "end" })
   body += paragraph(22, STAGE + 56, 372, about, { size: 14.5, color: "muted" }, 20)
   return {
-    width: WIDTH, height, body, title: `${name}. ${about} ${stack}.`,
+    width: WIDTH, height, body, title: `${name}. ${about}`,
     css: ".type{animation:type 1.1s steps(1) infinite}.late{animation-delay:-.6s}@keyframes type{50%{opacity:.25}}"
       + ".row{animation:row 7s ease-out infinite}.r1{animation-delay:.18s}.r2{animation-delay:.36s}@keyframes row{0%{opacity:0;transform:translateY(5px)}5%,100%{opacity:1;transform:none}}"
-      + ".spam{animation:spam 6s ease-in-out infinite}@keyframes spam{0%,30%{opacity:1}45%,90%{opacity:.35}}.scan{animation:scan 3s ease-in-out infinite}@keyframes scan{50%{opacity:.45}}"
-      + ".now{animation:now 12s ease-in-out infinite alternate}@keyframes now{to{transform:translateX(9px)}}",
+      + ".spam{animation:spam 6s ease-in-out infinite}@keyframes spam{0%,30%{opacity:1}45%,90%{opacity:.35}}.scan{animation:scan 3s ease-in-out infinite}@keyframes scan{50%{opacity:.45}}",
   }
 }
 

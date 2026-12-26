@@ -5,13 +5,13 @@ export type BuildingId = "web" | "infrastructure" | "telegram" | "aule" | "admin
 
 /** The names on the map. */
 export const LABELS: Record<BuildingId, string> = {
-  web: "Website", infrastructure: "Infrastructure", telegram: "Telegram bot", aule: "Aule", admin: "Dashboard", backend: "Backend",
+  web: "Website", infrastructure: "Infrastructure", telegram: "Telegram bot", aule: "Rankings, TOL, Aule", admin: "Dashboard", backend: "Backend",
 }
 
 /** Names nicer than the repository's. Any other repository goes by its own. */
 export const TITLES: Record<string, string> = {
   admin: "Dashboard", auth: "Auth", aule: "Aule", backend: "Backend", docs: "Docs", glass: "Glass", telegram: "Telegram bot", vault: "Vault",
-  web: "Website", "live-audience": "Live", "polinetwork-cd": "Cluster", terraform: "Cloud", "webeep-sync": "WeBeep Sync", TheTOLProject: "TOL Project",
+  web: "Website", "live-audience": "Live", "polinetwork-cd": "Cluster", terraform: "Cloud", "webeep-sync": "WeBeep Sync", TheTOLProject: "TOL Project", "rankings-backend-go": "Rankings",
 }
 
 /** The noticeboard pins the issues that are open right now. */
